@@ -3,17 +3,18 @@ The script gke_onprem_test is a Anthos Ready verification tool for GKE On-Prem
 deployment for Google Cloud Platform Partner.
 
 # Functions
-
+1. Run tests on an existing GKE OnPrem Cluster with one or multiple user clusters.
+2. Test can be aborted or continue upon failure on test case.
+3. Create GKE OnPrem admin/user Cluster and continue running tests on the cluster.
+4. Create a new user cluster on existing GKE OnPrem admin/user Cluster and continue running tests on the all useres cluster. Delete or keep the newly created user cluster as specified.
+5. Delete any user cluster.
+6. Script can specify traffic load based on customer's setup. 
+7. Script can run tests in the loop specified by user.
+8. Script can upload testlog to GCS bucket specified by user.
 
 Prerequisite
 ------------
-The script can create GKE On-Prem admin/user cluster and then run a series of
-tests in the cluster; or the script can run a series of tests on pre-established
-cluster which have one or more user clusters; or the script can create an additional 
-user cluster and run a series of tests on all user clusters, then delete the newly 
-created user cluster upon user request.
-
-Requirement for wrokstation where script is going to run.
+Requirement for work station where script is going to run.
 1. Workstation should have kubectl installed.
 2. Workstation should have gkectl installed.
 3. Workstation should have python installed.
@@ -190,116 +191,28 @@ comma
 -platformcfg myplatform.cfg.txt -request 1000 -concurrent 10 -maxtime 60
 
 
-Sample test output:
---------------------
- Summary:
-     gkectl version: 1.0.10, gke_onprem_test version: 1.0.2
-     partner: google, platform detail: myplatform.cfg.txt
-       Vendor: MyExampe
-       ESXi Version: ESXi 6.5 EP 14
-       vCenter Version: vCenter Server 6.5 U2h
-       Load Balancer: F5 VE BIGIP-13.1.1-0.0.4.ALL-scsi
-       Server Model: SYS-6018R-TDW
-       CPU Model: Intel Xeon Gold 6154
-       CPU Number: 2
-       Total pCore count: 36
-     Traffic Test Profile: Total Requests: 10000
-                           Concurrent Sessions: 100
-                           Expect to finish all requests in 5 seconds
-     admin cluster version: 1.12.7-gke.19, user cluster version: 1.12.7-gke.19
-     Total Tests: 40, Passed Tests: 40, Failed Tests: 0
- ===============================================================================================================================================================================
-       test_gke_onprem_cluster_creation:PASS:Verify gkectl can create a new GKE OnPrem Cluster defined by /home/ubuntu/anthos_ready/kubecfg/cpe-user-3.yaml.
-       test_new_user_cluster_creation:PASS:Verify a new user cluster cpe-user-3-2 can be created in admin cluster defined by /home/ubuntu/anthos_ready/kubecfg/kubeconfig.
-       test_workload_deployment:PASS:Apply yaml file nginx.yaml in cluster cpe-user-3-1.
-       test_workload_deployed:PASS:Verify workflow specified by nginx-sanity-ns is deployed in cluster cpe-user-3-1.
-       test_workload_pod_state:PASS:Verify all pods for workload specified by nginx-sanity-ns deployed in cluster cpe-user-3-1 are Running.
-       test_workload_number_of_pods:PASS:Verify number of pods for workload specified by nginx-sanity-ns deployed in cluster cpe-user-3-1 equals to the expected number 3.
-       test_workload_service_state:PASS:Verify service for workload specified by nginx-sanity-ns deployed in cluster cpe-user-3-1 has LoadBalancer at 100.115.253.154.
-       test_workload_accessible_via_lbsvcip:PASS:Verify service provided by workload is accessible via LBIP 100.115.253.154 in cluster cpe-user-3-1.
-       test_service_traffic:PASS:Verify service traffic at 100.115.253.154 in user cluster cpe-user-3-1.
-       test_workload_service_state:PASS:Verify deployment for workload specified by nginx-sanity-ns deployed in cluster cpe-user-3-1 equals to 3.
-       test_workload_replica_state:PASS:Verify replicas for workload specified by nginx-sanity-ns deployed in cluster cpe-user-3-1 equals to 3.
-       test_workload_deployed:PASS:Verify workflow specified by nginx-sanity-ns is deployed in cluster cpe-user-3-1.
-       test_workload_pod_state:PASS:Verify all pods for workload specified by nginx-sanity-ns deployed in cluster cpe-user-3-1 are Running.
-       test_workload_number_of_pods:PASS:Verify number of pods for workload specified by nginx-sanity-ns deployed in cluster cpe-user-3-1 equals to the expected number 6.
-       test_workload_service_state:PASS:Verify service for workload specified by nginx-sanity-ns deployed in cluster cpe-user-3-1 has LoadBalancer at 100.115.253.154.
-       test_workload_accessible_via_lbsvcip:PASS:Verify service provided by workload is accessible via LBIP 100.115.253.154 in cluster cpe-user-3-1.
-       test_service_traffic:PASS:Verify service traffic at 100.115.253.154 in user cluster cpe-user-3-1.
-       test_workload_service_state:PASS:Verify deployment for workload specified by nginx-sanity-ns deployed in cluster cpe-user-3-1 equals to 6.
-       test_workload_replica_state:PASS:Verify replicas for workload specified by nginx-sanity-ns deployed in cluster cpe-user-3-1 equals to 6.
-       test_workload_withdraw:PASS:Delete workflow defined by yaml file nginx.yaml in cluster cpe-user-3-1.
-       test_workload_deleted:PASS:Workload defined by nginx.yaml is deleted for cluster /home/ubuntu/anthos_ready/kubecfg/cpe-user-3-1-kubeconfig in namespace nginx-sanity-ns.
-       test_workload_deployment:PASS:Apply yaml file nginx.yaml in cluster cpe-user-3-2.
-       test_workload_deployed:PASS:Verify workflow specified by nginx-sanity-ns is deployed in cluster cpe-user-3-2.
-       test_workload_pod_state:PASS:Verify all pods for workload specified by nginx-sanity-ns deployed in cluster cpe-user-3-2 are Running.
-       test_workload_number_of_pods:PASS:Verify number of pods for workload specified by nginx-sanity-ns deployed in cluster cpe-user-3-2 equals to the expected number 3.
-       test_workload_service_state:PASS:Verify service for workload specified by nginx-sanity-ns deployed in cluster cpe-user-3-2 has LoadBalancer at 100.115.253.154.
-       test_workload_accessible_via_lbsvcip:PASS:Verify service provided by workload is accessible via LBIP 100.115.253.154 in cluster cpe-user-3-2.
-       test_service_traffic:PASS:Verify service traffic at 100.115.253.154 in user cluster cpe-user-3-2.
-       test_workload_service_state:PASS:Verify deployment for workload specified by nginx-sanity-ns deployed in cluster cpe-user-3-2 equals to 3.
-       test_workload_replica_state:PASS:Verify replicas for workload specified by nginx-sanity-ns deployed in cluster cpe-user-3-2 equals to 3.
-       test_workload_deployed:PASS:Verify workflow specified by nginx-sanity-ns is deployed in cluster cpe-user-3-2.
-       test_workload_pod_state:PASS:Verify all pods for workload specified by nginx-sanity-ns deployed in cluster cpe-user-3-2 are Running.
-       test_workload_number_of_pods:PASS:Verify number of pods for workload specified by nginx-sanity-ns deployed in cluster cpe-user-3-2 equals to the expected number 6.
-       test_workload_service_state:PASS:Verify service for workload specified by nginx-sanity-ns deployed in cluster cpe-user-3-2 has LoadBalancer at 100.115.253.154.
-       test_workload_accessible_via_lbsvcip:PASS:Verify service provided by workload is accessible via LBIP 100.115.253.154 in cluster cpe-user-3-2.
-       test_service_traffic:PASS:Verify service traffic at 100.115.253.154 in user cluster cpe-user-3-2.
-       test_workload_service_state:PASS:Verify deployment for workload specified by nginx-sanity-ns deployed in cluster cpe-user-3-2 equals to 6.
-       test_workload_replica_state:PASS:Verify replicas for workload specified by nginx-sanity-ns deployed in cluster cpe-user-3-2 equals to 6.
-       test_workload_withdraw:PASS:Delete workflow defined by yaml file nginx.yaml in cluster cpe-user-3-2.
-       test_workload_deleted:PASS:Workload defined by nginx.yaml is deleted for cluster /home/ubuntu/anthos_ready/kubecfg/cpe-user-3-2-kubeconfig in namespace nginx-sanity-ns.
- ===============================================================================================================================================================================
-
-Version History
+# Version History
 -----------------
-V1.0.1  June 2019
-        1. script can run gkectl diag check.
-        2. script can resize user cluster
-        3. script can apply workload and run sanity check for workload.
-        4. script can modify replica for workload.
-        5. script can run sanity traffic test for workload.
-        6. script can cleanup worrload.
-        7. script can run all tests N times in the loop per user's request.
-        8. script can contiune or abort test upon test failure per user's request.
+## V1.0.1  June 2019
+* 1.script can run gkectl diag check.
+* 1.script can resize user cluster
+* 1.script can apply workload and run sanity check for workload.
+* 1.script can modify replica for workload.
+* 1.script can run sanity traffic test for workload.
+* 1.script can cleanup worrload.
+* 1.script can run all tests N times in the loop per user's request.
+* 1.script can contiune or abort test upon test failure per user's request.
 
-V1.0.2  July 2019
-	1. script can create a new GKE OnPrem Admin/User Cluster if yaml creation file is provided.
-           Log:
-               2019-07-03 18:44:16,390 - INFO - Script is going to create a new GKE OnPrem Cluster defined by yaml file cpe-user-3.yaml specified by argument "-createyamlfile"
-               2019-07-03 18:44:16,390 - INFO - Please make sure vcenter and F5 are ready for gke onprem cluster creation, If not you can press Ctl+C to abort.
-               2019-07-03 18:44:16,391 - INFO - The script is going to create a brand new GKE On-Prem Cluster defined by creation yaml file /home/ubuntu/anthos_ready/kubecfg/cpe-user-3.yaml.
-               2019-07-03 18:44:16,391 - INFO - gkectl check-config --config /home/ubuntu/anthos_ready/kubecfg/cpe-user-3.yaml
-               2019-07-03 18:44:32,651 - INFO - gkectl prepare --config /home/ubuntu/anthos_ready/kubecfg/cpe-user-3.yaml --validate-attestations
-               2019-07-03 18:45:59,474 - INFO - gkectl create cluster --config /home/ubuntu/anthos_ready/kubecfg/cpe-user-3.yaml --kubeconfig-out /home/ubuntu/anthos_ready/kubecfg/kubeconfig
-               2019-07-03 19:00:42,440 - INFO - Test_Case: test_gke_onprem_cluster_creation: PASS: Verify gkectl can create a new GKE OnPrem Cluster defined by /home/ubuntu/anthos_ready/kubecfg/cpe-user-3.yaml.
- 
-        2. script can create addition GKE OnPrem User Cluster. 
-           Log:
-               2019-07-03 19:00:44,346 - INFO - Script is going to create a new user cluster.
-               2019-07-03 19:00:44,346 - INFO - Please make sure vcenter and F5 are ready for new user cluster creation, If not you can press Ctl+C to abort.
-               2019-07-03 19:00:44,346 - INFO - Start creating a new user cluster:
-               2019-07-03 19:00:44,346 - INFO -       cluster create yaml file: cpe-user-3.yaml
-               2019-07-03 19:00:44,346 - INFO -       cluster name: cpe-user-3-2
-               2019-07-03 19:00:44,346 - INFO -       partition for user cluster: cpe-user-3-2
-               2019-07-03 19:00:44,346 - INFO -       controlplanevip: 100.115.253.143
-               2019-07-03 19:00:44,346 - INFO -       ingressvip: 100.115.253.144
-               2019-07-03 19:12:40,918 - INFO - Test_Case: test_new_user_cluster_creation: PASS: Verify a new user cluster cpe-user-3-2 can be created in admin cluster defined by /home/ubuntu/anthos_ready/kubecfg/kubeconfig.
-
-
-        3. script supports static ip in addition to DHCP which is by default in V1.0.1.
-               If static ip is used, for initial admin/user cluster and each additional user cluster a yaml file which contains ip block should be supplied. 
-               Refer to user1.ip.yaml in gs://anthos_ready_test_script for detail.
-
-        4. script supports feature to delete any user cluster.
-               Sample cmd: ./gke_onprem_test -cfgpath /home/ubuntu/anthos_ready/kubecfg   -lbip 100.115.253.151  -admin admin-cpe-user-3-kubeconfig -user cpe-user-3-2-kubeconfig  -platformcfg myplatform.cfg.txt -deleteusercluster 
-
-        5. script support feature to clean up newly created user cluster by default. This can be skipped if "-savecluster" is set.  
-               Sample cmd: ./gke_onprem_test -cfgpath /home/ubuntu/anthos_ready/kubecfg   -lbip 100.115.253.151   -admin admin-cpe-user-3-kubeconfig -user cpe-user-3-1-kubeconfig  -platformcfg myplatform.cfg.txt  -newusercluster -userclustername cpe-user-3-2 -userpartition cpe-user-3-2 -ingressvip 100.115.253.143 -controlplanevip 100.115.253.144  --staticipblock  user2.ip.yaml
+## V1.0.2  July 2019
+* script can create a new GKE OnPrem Admin/User Cluster if yaml creation file is provided.
+* script can create addition GKE OnPrem User Cluster. 
+* script supports static ip in addition to DHCP which is by default in V1.0.1.If static ip is used, for initial admin/user cluster and each additional user cluster a yaml file which contains ip block should be supplied. 
+* script supports feature to delete any user cluster.
+* script support feature to clean up newly created user cluster by default. This can be skipped if "-savecluster" is set.  
+             
 
 FAQ
 -----
-
 
 Contact
 -------

@@ -183,7 +183,7 @@ Sample test output:
                            Expect to finish all requests in 5 seconds
      admin cluster version: 1.12.7-gke.19, user cluster version: 1.12.7-gke.19
      Total Tests: 40, Passed Tests: 40, Failed Tests: 0
- ===============================================================================================================================================================================
+ ================================================================================================================
        test_gke_onprem_cluster_creation:PASS:Verify gkectl can create a new GKE OnPrem Cluster defined by /home/ubuntu/anthos_ready/kubecfg/cpe-user-3.yaml.
        test_new_user_cluster_creation:PASS:Verify a new user cluster cpe-user-3-2 can be created in admin cluster defined by /home/ubuntu/anthos_ready/kubecfg/kubeconfig.
        test_workload_deployment:PASS:Apply yaml file nginx.yaml in cluster cpe-user-3-1.

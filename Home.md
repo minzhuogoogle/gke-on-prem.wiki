@@ -6,14 +6,13 @@ deployment for Google Cloud Platform Partner.
 1. Run tests on an existing GKE OnPrem Cluster with one or multiple user clusters.
 2. Test can be aborted or continue upon failure on test case.
 3. Create GKE OnPrem admin/user Cluster and continue running tests on the cluster.
-4. Create a new user cluster on existing GKE OnPrem admin/user Cluster and continue running tests on the all useres cluster. Delete or keep the newly created user cluster as specified.
+4. Create a new user cluster on existing GKE OnPrem admin/user Cluster and continue running tests on the all userclusters. Delete or keep the newly created user cluster as specified.
 5. Delete any user cluster.
 6. Script can specify traffic load based on customer's setup. 
 7. Script can run tests in the loop specified by user.
 8. Script can upload testlog to GCS bucket specified by user.
 
 Prerequisite
-------------
 Requirement for work station where script is going to run.
 1. Workstation should have kubectl installed.
 2. Workstation should have gkectl installed.
@@ -28,7 +27,6 @@ Requirement for work station where script is going to run.
 
 
 # Where to get test script
-------------------------
 test script: gke_onprem_test
 
 Script can be downloaded from:
@@ -55,7 +53,6 @@ Script can be downloaded from:
 
 
 # How to run it
-------------------------
 Before running the testing script copy admin and user cluster kubeconfig files to the same directory.
 
 When running script provide path to admin and user cluster config files, admin cluster config file name, user cluster config file name and VIP for workload load-balancer.
@@ -140,7 +137,6 @@ optional arguments:
 
 
 Sample script run command:
------------------------------
 1. Run Test and abort test if test fails in the user cluster
 ./gke_onprem_test  -cfgpath /home/ubuntu/anthos_ready/kubecfg -admin kubeconfig.cpe.1
 -user cpe-user-1-1-kubeconfig -lbip 100.115.253.112   --gcs gs://anthos_ready_test_log
@@ -153,8 +149,7 @@ Sample script run command:
 -serviceacct /home/ubuntu/vsphere/release-reader-key.json
 -platformcfg myplatform.cfg.txt
 
-3. Run Test on multiple user clusters. User kube config files are divided by
-comma
+3. Run Test on multiple user clusters. User kube config files are divided by comma
 ./gke_onprem_test  -cfgpath /home/ubuntu/anthos_ready/kubecfg -admin kubeconfig.cpe.1
 -user cpe-user-1,cpe-user-2 -lbip 100.115.253.112   --gcs gs://anthos_ready_test_log
 -serviceacct /home/ubuntu/vsphere/release-reader-key.json
@@ -189,16 +184,15 @@ comma
 
 
 # Version History
------------------
 ## V1.0.1  June 2019
-* 1.script can run gkectl diag check.
-* 1.script can resize user cluster
-* 1.script can apply workload and run sanity check for workload.
-* 1.script can modify replica for workload.
-* 1.script can run sanity traffic test for workload.
-* 1.script can cleanup worrload.
-* 1.script can run all tests N times in the loop per user's request.
-* 1.script can contiune or abort test upon test failure per user's request.
+* script can run gkectl diag check.
+* script can resize user cluster
+* script can apply workload and run sanity check for workload.
+* script can modify replica for workload.
+* script can run sanity traffic test for workload.
+* script can cleanup workload.
+* script can run all tests N times in the loop per user's request.
+* script can continue or abort test upon test failure per user's request.
 
 ## V1.0.2  July 2019
 * script can create a new GKE OnPrem Admin/User Cluster if yaml creation file is provided.
@@ -208,9 +202,8 @@ comma
 * script support feature to clean up newly created user cluster by default. This can be skipped if "-savecluster" is set.  
              
 
-FAQ
------
+# FAQ
 
-Contact
--------
+
+# Contact
 anthos-platform-ready@google.com

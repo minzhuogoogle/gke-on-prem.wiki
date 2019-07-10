@@ -1,19 +1,28 @@
-Summary
--------
-The script gke_onprem_test is a Anthos Ready verification tool for GKE On-Prem deployment for Google Cloud Platform Partner.
+# Summary
+The script gke_onprem_test is a Anthos Ready verification tool for GKE On-Prem
+deployment for Google Cloud Platform Partner.
+
+# Functions
+
 
 Prerequisite
 ------------
-The script can create GKE On-Prem admin/user cluster and then run a series of tests in the cluster; or the script can run a series of tests on pre-established cluster which have one or more user clusters; or the script can create an additional user cluster and run a series of tests on all user clusters, then delete the newly created user cluster upon user request.
+The script can create GKE On-Prem admin/user cluster and then run a series of
+tests in the cluster; or the script can run a series of tests on pre-established
+cluster which have one or more user clusters; or the script can create an additional 
+user cluster and run a series of tests on all user clusters, then delete the newly 
+created user cluster upon user request.
 
 Requirement for wrokstation where script is going to run.
 1. Workstation should have kubectl installed.
 2. Workstation should have gkectl installed.
 3. Workstation should have python installed.
-4. Workstation should have ip access to server's ip for both admin and user cluster.
+4. Workstation should have ip access to server's ip for both admin and user
+   cluster.
 5. If desired testlog can be uploaded to Google Cloud Storage bucket.
    Scripe can load service account to have it authenticated for GCS bucket.
-6. Script requires admin cluster kubecfg file and user cluster kubecfg file, which should be provided by partner.
+6. Script requires admin cluster kubecfg file and user cluster kubecfg file,
+   which should be provided by partner.
 7. Script requires VIP for workload load-balancer testing.
 
 
@@ -46,12 +55,15 @@ Script can be downloaded from:
 
 How to run it
 ------------------------
-Before running the testing script copy gke-onprem cluster creatation yaml file, if needed static ip block yaml file if static ip is used. If script is going to run test on an existing clsuter, copy admin and user cluster kubeconfig files to the same directory.
+Before running the testing script copy admin and user cluster kubeconfig files
+to the same directory.
 
-When running script provide absolute path to admin and user cluster config files, and VIP for workload load-balancer which are mandatory. Admin cluster config file name, user cluster config file name, VIP for user cluster and etc are optional depending on which tests are set to run.
+When running script provide path to admin and user cluster config files, admin
+cluster config file name, user cluster config file name and VIP for workload
+load-balancer.
 
 usage:
-./gke_onprem_test --help
+ubuntu@admin-ga-3:~/anthos_ready_v1.0.2$ ./gke_onprem_test --help
 usage: gke_onprem_test [-h] -cfgpath CLUSTERCFGPATH [-admin ADMCFG]
                        [-user USERCFG] -lbip LBSVCIP [-testlog ANTHOSTESTLOG]
                        [-gcs GCSBUCKET] [-serviceacct SERVICEACCT]
@@ -159,11 +171,24 @@ comma
 5. Create a new admin/user cluster and continue all tests.
 ./gke_onprem_test -cfgpath /home/ubuntu/anthos_ready/kubecfg   -lbip 100.115.253.154   -abort -partner  google  -createcluster -createyamlfile cpe-user-3.yaml -newusercluster -clusteryaml cpe-user-3.yaml -userclustername cpe-user-3-2 -userpartition cpe-user-3-2 -controlplanevip 100.115.253.143 -ingressvip 100.115.253.144 -staticipblock user2.ip.yaml 
 
-6. Create a new admin/user cluster and the 2nd user cluster, and continue all tests for all users clusters.
+6. Create a new admin/user cluster and the 2nd user cluster, and continue all tests for all users clusters. Upon test is done delete the 2nd user cluster.
 ./gke_onprem_test -cfgpath /home/ubuntu/anthos_ready/kubecfg   -lbip 100.115.253.154   -abort -partner  google  -createcluster -createyamlfile cpe-user-3.yaml -newusercluster -clusteryaml cpe-user-3.yaml -userclustername cpe-user-3-2 -userpartition cpe-user-3-2 -controlplanevip 100.115.253.143 -ingressvip 100.115.253.144 -staticipblock user2.ip.yaml 
 
-7. Create a new user cluster and continue all tests for all users clusters.
+7. Create a new user cluster and continue all tests for all users clusters. After test is done, delete user cluster "cpe-user-3-3"
 ./gke_onprem_test -cfgpath /home/ubuntu/anthos_ready/kubecfg   -lbip 100.115.253.154   -abort -partner  google  -admin kubeconfig -user cpe-user-3-1-kubeconfig -newusercluster -clusteryaml cpe-user-3.yaml -userclustername cpe-user-3-3 -userpartition cpe-user-3-3 -controlplanevip 100.115.253.145 -ingressvip 100.115.253.146 -staticipblock user3.ip.yaml 
+
+8. Create a new user cluster and continue all tests for all users clusters. After test is done, keep user cluster "cpe-user-3-3"
+./gke_onprem_test -cfgpath /home/ubuntu/anthos_ready/kubecfg   -lbip 100.115.253.154   -abort -partner  google  -admin kubeconfig -user cpe-user-3-1-kubeconfig -newusercluster -clusteryaml cpe-user-3.yaml -userclustername cpe-user-3-3 -userpartition cpe-user-3-3 -controlplanevip 100.115.253.145 -ingressvip 100.115.253.146 -staticipblock user3.ip.yaml -saveusercluster
+
+9. Create a new admin/user cluster and continue all tests without running "gkectl prepare" before creating admin/user cluster.
+./gke_onprem_test -cfgpath /home/ubuntu/anthos_ready/kubecfg   -lbip 100.115.253.154   -abort -partner  google  -createcluster -createyamlfile cpe-user-3.yaml -newusercluster -clusteryaml cpe-user-3.yaml -userclustername cpe-user-3-2 -userpartition cpe-user-3-2 -controlplanevip 100.115.253.143 -ingressvip 100.115.253.144 -staticipblock user2.ip.yaml --skipimageprepare
+
+10. Run test with user defined traffic pattern: total 1000 request using 10 concurrent sessions, expect all requests to be done within 60 seconds.
+./gke_onprem_test  -cfgpath /home/ubuntu/anthos_ready/kubecfg -admin kubeconfig.cpe.1
+-user cpe-user-1,cpe-user-2 -lbip 100.115.253.112   --gcs gs://anthos_ready_test_log
+-serviceacct /home/ubuntu/vsphere/release-reader-key.json
+-platformcfg myplatform.cfg.txt -request 1000 -concurrent 10 -maxtime 60
+
 
 Sample test output:
 --------------------
@@ -183,7 +208,7 @@ Sample test output:
                            Expect to finish all requests in 5 seconds
      admin cluster version: 1.12.7-gke.19, user cluster version: 1.12.7-gke.19
      Total Tests: 40, Passed Tests: 40, Failed Tests: 0
- ================================================================================================================
+ ===============================================================================================================================================================================
        test_gke_onprem_cluster_creation:PASS:Verify gkectl can create a new GKE OnPrem Cluster defined by /home/ubuntu/anthos_ready/kubecfg/cpe-user-3.yaml.
        test_new_user_cluster_creation:PASS:Verify a new user cluster cpe-user-3-2 can be created in admin cluster defined by /home/ubuntu/anthos_ready/kubecfg/kubeconfig.
        test_workload_deployment:PASS:Apply yaml file nginx.yaml in cluster cpe-user-3-1.
@@ -279,4 +304,3 @@ FAQ
 Contact
 -------
 anthos-platform-ready@google.com
-

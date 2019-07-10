@@ -27,7 +27,7 @@ Requirement for work station where script is going to run.
 7. Script requires VIP for workload load-balancer testing.
 
 
-Where to get test script
+# Where to get test script
 ------------------------
 test script: gke_onprem_test
 
@@ -54,14 +54,11 @@ Script can be downloaded from:
    gs://anthos_ready_test_script/user4.ip.yaml
 
 
-How to run it
+# How to run it
 ------------------------
-Before running the testing script copy admin and user cluster kubeconfig files
-to the same directory.
+Before running the testing script copy admin and user cluster kubeconfig files to the same directory.
 
-When running script provide path to admin and user cluster config files, admin
-cluster config file name, user cluster config file name and VIP for workload
-load-balancer.
+When running script provide path to admin and user cluster config files, admin cluster config file name, user cluster config file name and VIP for workload load-balancer.
 
 usage:
 ubuntu@admin-ga-3:~/anthos_ready_v1.0.2$ ./gke_onprem_test --help

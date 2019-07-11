@@ -2,7 +2,7 @@
 The script gke_onprem_test is an Anthos-Ready verification tool for GKE On-Prem
 deployment for Google Cloud Platform Partner.
 
-# Functions tested in the script
+# Verification Coverage
 * Verify an admin/user GKE On-Prem Cluster can be created using yaml file, IP for nodes are assigned using DHCP.
 * Verify an admin/user GKE On-Prem Cluster can be created using yaml file, IP for nodes are assigned using static ip.
 * Verify an addition user cluster can be created (DHCP).

@@ -136,8 +136,8 @@ Sample cmdline to run script:
 * script can create addition GKE OnPrem User Cluster based on the original admin/user cluster creation yaml file.
 * script supports static ip in addition to DHCP which is by default in V1.0.1. If static ip is used, for initial admin/user cluster and each additional user cluster a yaml file which contains ip block should be supplied. 
 * script supports feature to delete any user cluster.
-* script support feature to clean up newly created user cluster by default. This can be skipped if "-savecluster" is set.  
-* script support feature to run or skip "gkectl prepare" when creating a new admin/user cluster.
+* script supports feature to clean up newly created user cluster by default. This can be skipped if "-savecluster" is set.  
+* script supports feature to run or skip "gkectl prepare" when creating a new admin/user cluster.
              
 
 # FAQ

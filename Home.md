@@ -57,7 +57,7 @@ If the test is to run all test in an existing  GKE On-Prem cluster, before runni
 If the test is to create a new admin/user cluster or create an additional user cluster, before running the testing script copy cluster creation yaml file to the directory. If static ip is used for all nodes in the cluster save static ip yaml file in the same directory.
 
 IP Address for Load-balancer for service to be deployed is an mandatory argument, please provide an working IP address.
-***
+
 ./gke_onprem_test --help
 usage: gke_onprem_test [-h] -cfgpath CLUSTERCFGPATH [-admin ADMCFG]
                        [-user USERCFG] -lbip LBSVCIP [-testlog ANTHOSTESTLOG]
@@ -74,72 +74,7 @@ usage: gke_onprem_test [-h] -cfgpath CLUSTERCFGPATH [-admin ADMCFG]
                        [-deleteusercluster] [-skipimageprepare]
                        [-saveusercluster]
 
-optional arguments:
-  -h, --help            show this help message and exit
-  -cfgpath CLUSTERCFGPATH, --clustercfgpath CLUSTERCFGPATH
-                        Absolute Path for cluster kubeconfig files
-  -admin ADMCFG, --adminclustercfg ADMCFG
-                        Admin Cluster kubeconfig file
-  -user USERCFG, --userclustercfg USERCFG
-                        User Cluster kubeconfig files
-  -lbip LBSVCIP, --lbsvcip LBSVCIP
-                        IP Address for Load-balancer for service to be
-                        deployed
-  -testlog ANTHOSTESTLOG, --testlog ANTHOSTESTLOG
-                        Prefix for test log file
-  -gcs GCSBUCKET, --gcsbucket GCSBUCKET
-                        GCS bucket where file is to be uploaded to
-  -serviceacct SERVICEACCT, --serviceacct SERVICEACCT
-                        Google Cloud service account
-  -loop TESTLOOP, --testloop TESTLOOP
-                        number of loops test cases to be run
-  -abort, --abortonfailure
-                        flag to set whether to abort test if failure occures
-  -partner PARTNER, --partner PARTNER
-                        Anthos Partner
-  -platformcfg PLATFORMCFGFILE, --platformcfgfile PLATFORMCFGFILE
-                        Partner provided file for platform detail information
-  -request TOTALREQ, --totalrequest TOTALREQ
-                        Total Requests sent to the deployed service
-  -concurrent CONCURRENT, --concurrent CONCURRENT
-                        Number of concurrent sessions initialized with the
-                        deployed service
-  -maxtime MAXTIME, --maxtime MAXTIME
-                        Maximum time required to finish all requests in second
-  -createcluster, --createcluster
-                        Flag whether to create a new GKE On-Prem cluster or
-                        not, by default flag is set as False
-  -createyamlfile CREATEYAMLFILE, --createyamlfile CREATEYAMLFILE
-                        yaml file to create a new gke on-prem cluster
-                        including admin and user cluster
-  -newusercluster, --newusercluster
-                        flag whether to create a new user cluster or not, by
-                        default, flag is set to False
-  -clusteryaml CLUSTERYAML, --clusteryaml CLUSTERYAML
-                        Yaml file used to create the admin and the first user
-                        cluster
-  -userclustername USERCLUSTERNAME, --userclustername USERCLUSTERNAME
-                        New User Cluster name
-  -userpartition USERPARTITION, --userpartition USERPARTITION
-                        Partition on BIGIP
-  -controlplanevip CONTROLPLANEVIP, --controlplanevip CONTROLPLANEVIP
-                        Control Plan VIP for new cluster
-  -staticipblock STATICIPBLOCK, --staticipblock STATICIPBLOCK
-                        Yaml file for static ip block
-  -ingressvip INGRESSVIP, --ingressvip INGRESSVIP
-                        Ingress VIP for new cluster
-  -deleteusercluster, --deleteusercluster
-                        flag to set whether to delete user cluser
-  -skipimageprepare, --skipimageprepare
-                        flag to skip image preparation
-  -saveusercluster, --saveusercluster
-                        flag to save user cluster created by the script
-***
-
-
-
-
-Sample Cmdline run script:
+Sample cmdline run script:
 1. Run Test and abort test if test fails in the user cluster
 ./gke_onprem_test  -cfgpath /home/ubuntu/anthos_ready/kubecfg -admin kubeconfig.cpe.1
 -user cpe-user-1-1-kubeconfig -lbip 100.115.253.112   --gcs gs://anthos_ready_test_log

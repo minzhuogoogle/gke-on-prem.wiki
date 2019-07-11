@@ -18,21 +18,9 @@ deployment for Google Cloud Platform Partner.
 
 Script can upload test log file to user defined GCS bucket using user defined service account authorization.
 
-
-
-Prerequisite
-Requirement for work station where script is going to run.
-1. Workstation should have kubectl installed.
-2. Workstation should have gkectl installed.
-3. Workstation should have python installed.
-4. Workstation should have ip access to server's ip for both admin and user
-   cluster.
-5. If desired testlog can be uploaded to Google Cloud Storage bucket.
-   Scripe can load service account to have it authenticated for GCS bucket.
-6. Script requires admin cluster kubecfg file and user cluster kubecfg file,
-   which should be provided by partner.
-7. Script requires VIP for workload load-balancer testing.
-
+# Prerequisite
+Before running script a working environment should be setup for a new GKE On-Prem cluster creation or for additional user cluster creation. Please refer to https://cloud.google.com/anthos/docs/concepts/overview for technical detail regarding computing and network environment. And https://cloud.google.com/gke-on-prem/docs/how-to/installation/requirements for system requirement.
+The script needs to access control-plan VIP and ingress VIP for both admin and user cluster, also VIP for deployed service. It is recommended to run the script on admin workstation. To install an admin workstation please refer to https://cloud.google.com/gke-on-prem/docs/how-to/installation/admin-workstation.
 
 # Where to get test script
 test script: gke_onprem_test
@@ -59,11 +47,16 @@ Script can be downloaded from:
    gs://anthos_ready_test_script/user3.ip.yaml
    gs://anthos_ready_test_script/user4.ip.yaml
 
+   Please download gke_onprem_test.v1.0.1 or gke_onprem_test.v1.0.2, and rename it gke_onprem_test.
 
 # How to run it
-Before running the testing script copy admin and user cluster kubeconfig files to the same directory.
+Script requires user to provide one absolute path, and script looks for both admin and user cluster kubeconfig file, yaml cluster creation file, static ip file in the same directory. 
 
-When running script provide path to admin and user cluster config files, admin cluster config file name, user cluster config file name and VIP for workload load-balancer.
+If the test is to run all test in an existing  GKE On-Prem cluster, before running the testing script copy admin and user cluster kubeconfig files to the directory. 
+
+If the test is to create a new admin/user cluster or create an additional user cluster, before running the testing script copy cluster creation yaml file to the directory. If static ip is used for all nodes in the cluster save static ip yaml file in the same directory.
+
+IP Address for Load-balancer for service to be deployed is an mandatory argument, please provide an working IP address.
 
 usage:
 ubuntu@admin-ga-3:~/anthos_ready_v1.0.2$ ./gke_onprem_test --help
@@ -144,7 +137,7 @@ optional arguments:
                         flag to save user cluster created by the script
 
 
-Sample script run command:
+Sample Cmdline run script:
 1. Run Test and abort test if test fails in the user cluster
 ./gke_onprem_test  -cfgpath /home/ubuntu/anthos_ready/kubecfg -admin kubeconfig.cpe.1
 -user cpe-user-1-1-kubeconfig -lbip 100.115.253.112   --gcs gs://anthos_ready_test_log
@@ -189,7 +182,6 @@ Sample script run command:
 -user cpe-user-1,cpe-user-2 -lbip 100.115.253.112   --gcs gs://anthos_ready_test_log
 -serviceacct /home/ubuntu/vsphere/release-reader-key.json
 -platformcfg myplatform.cfg.txt -request 1000 -concurrent 10 -maxtime 60
-
 
 # Version History
 ## V1.0.1  June 2019

@@ -57,7 +57,7 @@ If the test is to run all test in an existing  GKE On-Prem cluster, before runni
 If the test is to create a new admin/user cluster or create an additional user cluster, before running the testing script copy cluster creation yaml file to the directory. If static ip is used for all nodes in the cluster save static ip yaml file in the same directory.
 
 IP Address for Load-balancer for service to be deployed is an mandatory argument, please provide an working IP address.
-
+***
 ./gke_onprem_test --help
 usage: gke_onprem_test [-h] -cfgpath CLUSTERCFGPATH [-admin ADMCFG]
                        [-user USERCFG] -lbip LBSVCIP [-testlog ANTHOSTESTLOG]

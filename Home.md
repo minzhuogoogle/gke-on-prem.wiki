@@ -1,16 +1,24 @@
 # Summary
-The script gke_onprem_test is a Anthos Ready verification tool for GKE On-Prem
+The script gke_onprem_test is an Anthos-Ready verification tool for GKE On-Prem
 deployment for Google Cloud Platform Partner.
 
-# Functions
-1. Run tests on an existing GKE OnPrem Cluster with one or multiple user clusters.
-2. Test can be aborted or continue upon failure on test case.
-3. Create GKE OnPrem admin/user Cluster and continue running tests on the cluster.
-4. Create a new user cluster on existing GKE OnPrem admin/user Cluster and continue running tests on the all userclusters. Delete or keep the newly created user cluster as specified.
-5. Delete any user cluster.
-6. Script can specify traffic load based on customer's setup. 
-7. Script can run tests in the loop specified by user.
-8. Script can upload testlog to GCS bucket specified by user.
+# Functions tested in the script
+* Verify an admin/user GKE On-Prem Cluster can be created using yaml file using DHCP.
+* Verify an admin/user GKE On-Prem Cluster can be created using yaml file static ip.
+* Verify an addition user cluster can be created using DHCP.
+* Verify an addition user cluster can be created using static IP.
+* Verify user cluster can be deleted.
+* Verify cluster health state.
+* Verify size of nodes for cluster can be changed.
+* Verify service can be deployed in user cluster.
+* Verify replica for deployed service can be changed.
+* Verify service is accessible via VIP.
+* Verify user specified load test for deployed service.
+* Verify service can be removed in user cluster.
+
+Script can upload test log file to user defined GCS bucket using user defined service account authorization.
+
+
 
 Prerequisite
 Requirement for work station where script is going to run.

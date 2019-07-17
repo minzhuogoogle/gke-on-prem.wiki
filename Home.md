@@ -47,6 +47,7 @@ Script can be downloaded from:
    gs://anthos_ready_test_script/user4.ip.yaml
 
    Please download gke_onprem_test.v1.0.1 or gke_onprem_test.v1.0.2, and rename it gke_onprem_test.
+   Python package "six" is required. Please install package "six" if it has not installed yet on the workstation.
 
 # How to run it
 Script requires user to provide one absolute path, and script looks for both admin and user cluster kubeconfig file, yaml cluster creation file, static ip file in the same directory. 
@@ -124,6 +125,10 @@ Sample cmdline to run script:
 -user cpe-user-1,cpe-user-2 -lbip 100.115.253.112   --gcs gs://anthos_ready_test_log
 -serviceacct /home/ubuntu/vsphere/release-reader-key.json
 -platformcfg myplatform.cfg.txt -light
+
+### 12. Delete user cluster
+./gke_onprem_test -cfgpath /home/ubuntu/anthos_ready/kubecfg   -lbip 100.115.253.151  -admin admin-cpe-user-3-kubeconfig -user cpe-user-3-1-kubeconfig  -deleteusercluster
+
 
 # Version History
 ## V1.0.1  June 2019

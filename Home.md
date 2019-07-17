@@ -39,7 +39,6 @@ Script can be downloaded from:
    gs://anthos_ready_test_script/cpe-user-3.yaml
    gs://anthos_ready_test_script/gke_onprem_test.v1.0.1
    gs://anthos_ready_test_script/gke_onprem_test.v1.0.2
-   gs://anthos_ready_test_script/gke_onprem_test_lowbw.py
    gs://anthos_ready_test_script/myplatform.cfg.txt
    gs://anthos_ready_test_script/sample.test.log
    gs://anthos_ready_test_script/user1.ip.yaml

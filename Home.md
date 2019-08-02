@@ -52,8 +52,8 @@ Script can be downloaded from:
       gs://anthos_ready_test_script/user1.ip.yaml
       gs://anthos_ready_test_script/user2.ip.yaml
       
-   Please download gke_onprem_test.v1.0.1 or gke_onprem_test.v1.0.2, and rename it gke_onprem_test.
-   Python package "six" is required. Please install package "six" if it has not installed yet on the workstation.
+Please download gke_onprem_test which is the latest version or gke_onprem_test.v1.0.x depending on which version you desire to use, and rename it gke_onprem_test. Python package "six" is required. Please install package "six" if it has not installed yet on the workstation.
+
 
 # How to run it
 Script requires user to provide one absolute path, and script looks for both admin and user cluster kubeconfig file, yaml cluster creation file, static ip file in the same directory. 

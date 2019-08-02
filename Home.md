@@ -34,18 +34,24 @@ Script can be downloaded from:
    Anthos Release 1.0.10.
 4. All can be downloaded from gcs bucket:
    gsutil ls gs://anthos_ready_test_script
-   gs://anthos_ready_test_script/README
-   gs://anthos_ready_test_script/admin.ip.yaml
-   gs://anthos_ready_test_script/cpe-user-3.yaml
-   gs://anthos_ready_test_script/gke_onprem_test.v1.0.1
-   gs://anthos_ready_test_script/gke_onprem_test.v1.0.2
-   gs://anthos_ready_test_script/myplatform.cfg.txt
-   gs://anthos_ready_test_script/sample.test.log
-   gs://anthos_ready_test_script/user1.ip.yaml
-   gs://anthos_ready_test_script/user2.ip.yaml
-   gs://anthos_ready_test_script/user3.ip.yaml
-   gs://anthos_ready_test_script/user4.ip.yaml
-
+      gs://anthos_ready_test_script/README
+      gs://anthos_ready_test_script/admin.ip.yaml
+      gs://anthos_ready_test_script/cpe-user-3.yaml
+      gs://anthos_ready_test_script/gke_onprem_test
+      gs://anthos_ready_test_script/gke_onprem_test.py.v1.0.1
+      gs://anthos_ready_test_script/gke_onprem_test.py.v1.0.2
+      gs://anthos_ready_test_script/gke_onprem_test.py.v1.0.3
+      gs://anthos_ready_test_script/gke_onprem_test.v1.0.1
+      gs://anthos_ready_test_script/gke_onprem_test.v1.0.2
+      gs://anthos_ready_test_script/gke_onprem_test.v1.0.3
+      gs://anthos_ready_test_script/myplatform.cfg.txt
+      gs://anthos_ready_test_script/test_case_1.log
+      gs://anthos_ready_test_script/test_case_3.log
+      gs://anthos_ready_test_script/test_case_5.log
+      gs://anthos_ready_test_script/test_case_6.log
+      gs://anthos_ready_test_script/user1.ip.yaml
+      gs://anthos_ready_test_script/user2.ip.yaml
+      
    Please download gke_onprem_test.v1.0.1 or gke_onprem_test.v1.0.2, and rename it gke_onprem_test.
    Python package "six" is required. Please install package "six" if it has not installed yet on the workstation.
 
@@ -129,6 +135,11 @@ Sample cmdline to run script:
 ### 12. Delete user cluster
 ./gke_onprem_test -cfgpath /home/ubuntu/anthos_ready/kubecfg   -lbip 100.115.253.151  -admin admin-cpe-user-3-kubeconfig -user cpe-user-3-1-kubeconfig  -deleteusercluster
 
+### 13. Run test using service yaml file in private registry
+./gke_onprem_test -cfgpath /home/ubuntu/anthos_ready/kubecfg  -cfgpath /home/ubuntu/anthos_ready/kubecfg -lbip 100.115.253.154 -abort -partner google   -admin  admin-cpe-user-3-new-kubeconfig -user cpe-user-3-1-kubeconfig -light -pollinterval 6 -polltimes 3 -machinesize 2 -replicasize 3 -httpserviceimage "10.1.1.1/nginx"
+
+### 14. Run test using service yaml file in private registry and with customized http response
+./gke_onprem_test -cfgpath /home/ubuntu/anthos_ready/kubecfg  -cfgpath /home/ubuntu/anthos_ready/kubecfg -lbip 100.115.253.154 -abort -partner google   -admin  admin-cpe-user-3-new-kubeconfig -user cpe-user-3-1-kubeconfig -light -pollinterval 6 -polltimes 3 -machinesize 2 -replicasize 3 -httpserviceimage "10.1.1.1/nginx" -httpresponse "This is my customized http response I want to check"
 
 # Version History
 ## V1.0.1  June 2019
@@ -149,6 +160,11 @@ Sample cmdline to run script:
 * script supports feature to clean up newly created user cluster by default. This can be skipped if "-savecluster" is set.  
 * script supports feature to run or skip "gkectl prepare" when creating a new admin/user cluster.
              
+## V1.0.3 August 2019
+* Script can support to apply service using image in private registry
+* Script can set number of machines to be added or deleted.
+* Script can set number of replicas for service to be amplified or devided.
+* Script allows to set retry times and retry interval when performing polling on cluster
 
 # FAQ
 

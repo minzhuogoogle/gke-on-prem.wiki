@@ -18,9 +18,37 @@ deployment for Google Cloud Platform Partner.
 
 Script can upload test log file to user defined GCS bucket using user defined service account authorization.
 
+# Version History
+## V1.0.1  June 2019
+* script can run gkectl diag check.
+* script can resize user cluster
+* script can apply workload and run sanity check for workload.
+* script can modify replica for workload.
+* script can run sanity traffic test for workload.
+* script can cleanup workload.
+* script can run all tests N times in the loop per user's request.
+* script can continue or abort test upon test failure per user's request.
+
+## V1.0.2  July 2019
+* script can create a new GKE OnPrem Admin/User Cluster if yaml creation file is provided.
+* script can create addition GKE OnPrem User Cluster based on the original admin/user cluster creation yaml file.
+* script supports static ip in addition to DHCP which is by default in V1.0.1. If static ip is used, for initial admin/user cluster and each additional user cluster a yaml file which contains ip block should be supplied. 
+* script supports feature to delete any user cluster.
+* script supports feature to clean up newly created user cluster by default. This can be skipped if "-savecluster" is set.  
+* script supports feature to run or skip "gkectl prepare" when creating a new admin/user cluster.
+             
+## V1.0.3 August 2019
+* Script can support to apply service using image in private registry
+* Script can set number of machines to be added or deleted.
+* Script can set number of replicas for service to be amplified or devided.
+* Script allows to set retry times and retry interval when performing polling on cluster
+* Script cleanups previously deployed service in the testing namespace if it exists before starting test.
+* Script adds user friendly check for command line.
+
 # Prerequisite
 Before running script a working environment should be setup for a new GKE On-Prem cluster creation or for additional user cluster creation. Please refer to https://cloud.google.com/anthos/docs/concepts/overview for technical detail regarding computing and network environment. And https://cloud.google.com/gke-on-prem/docs/how-to/installation/requirements for system requirement.
 The script needs to access control-plan VIP and ingress VIP for both admin and user cluster, also VIP for deployed service. It is recommended to run the script on admin workstation. To install an admin workstation please refer to https://cloud.google.com/gke-on-prem/docs/how-to/installation/admin-workstation.
+
 
 # Where to get test script
 test script: gke_onprem_test
@@ -141,32 +169,6 @@ Sample cmdline to run script:
 ### 14. Run test using service yaml file in private registry and with customized http response
 ./gke_onprem_test -cfgpath /home/ubuntu/anthos_ready/kubecfg  -cfgpath /home/ubuntu/anthos_ready/kubecfg -lbip 100.115.253.154 -abort -partner google   -admin  admin-cpe-user-3-new-kubeconfig -user cpe-user-3-1-kubeconfig -light -pollinterval 6 -polltimes 3 -machinesize 2 -replicasize 3 -httpserviceimage "10.1.1.1/nginx" -httpresponse "This is my customized http response I want to check"
 
-# Version History
-## V1.0.1  June 2019
-* script can run gkectl diag check.
-* script can resize user cluster
-* script can apply workload and run sanity check for workload.
-* script can modify replica for workload.
-* script can run sanity traffic test for workload.
-* script can cleanup workload.
-* script can run all tests N times in the loop per user's request.
-* script can continue or abort test upon test failure per user's request.
-
-## V1.0.2  July 2019
-* script can create a new GKE OnPrem Admin/User Cluster if yaml creation file is provided.
-* script can create addition GKE OnPrem User Cluster based on the original admin/user cluster creation yaml file.
-* script supports static ip in addition to DHCP which is by default in V1.0.1. If static ip is used, for initial admin/user cluster and each additional user cluster a yaml file which contains ip block should be supplied. 
-* script supports feature to delete any user cluster.
-* script supports feature to clean up newly created user cluster by default. This can be skipped if "-savecluster" is set.  
-* script supports feature to run or skip "gkectl prepare" when creating a new admin/user cluster.
-             
-## V1.0.3 August 2019
-* Script can support to apply service using image in private registry
-* Script can set number of machines to be added or deleted.
-* Script can set number of replicas for service to be amplified or devided.
-* Script allows to set retry times and retry interval when performing polling on cluster
-* Script cleanups previously deployed service in the testing namespace if it exists before starting test.
-* Script adds user friendly check for command line.
 
 # FAQ
 

@@ -111,26 +111,21 @@ usage: gke_onprem_test [-h] -cfgpath CLUSTERCFGPATH [-admin ADMCFG]
 Sample cmdline to run script:
 ### 1. Run Test and abort test if test fails in the user cluster
 ./gke_onprem_test  -cfgpath /home/ubuntu/anthos_ready/kubecfg -admin kubeconfig.cpe.1
--user cpe-user-1-1-kubeconfig -lbip 100.115.253.112   --gcs gs://anthos_ready_test_log
--serviceacct /home/ubuntu/vsphere/release-reader-key.json
--platformcfg myplatform.cfg.txt -abort
+-user cpe-user-1-1-kubeconfig -lbip 100.115.253.112 -platformcfg myplatform.cfg.txt -abort
 
 ### 2. Run Test and continue regardless whether test fails or not
 ./gke_onprem_test  -cfgpath /home/ubuntu/anthos_ready/kubecfg -admin kubeconfig.cpe.1
--user cpe-user-1-1-kubeconfig -lbip 100.115.253.112   --gcs gs://anthos_ready_test_log
--serviceacct /home/ubuntu/vsphere/release-reader-key.json
+-user cpe-user-1-1-kubeconfig -lbip 100.115.253.112   
 -platformcfg myplatform.cfg.txt
 
 ### 3. Run Test on multiple user clusters. User kube config files are divided by comma
 ./gke_onprem_test  -cfgpath /home/ubuntu/anthos_ready/kubecfg -admin kubeconfig.cpe.1
--user cpe-user-1,cpe-user-2 -lbip 100.115.253.112   --gcs gs://anthos_ready_test_log
--serviceacct /home/ubuntu/vsphere/release-reader-key.json
+-user cpe-user-1,cpe-user-2 -lbip 100.115.253.112   
 -platformcfg myplatform.cfg.txt
 
 ### 4. Run test for loop 100
 ./gke_onprem_test  -cfgpath /home/ubuntu/anthos_ready/kubecfg -admin kubeconfig.cpe.1
--user cpe-user-1-1-kubeconfig -lbip 100.115.253.112   --gcs gs://anthos_ready_test_log
--serviceacct /home/ubuntu/vsphere/release-reader-key.json
+-user cpe-user-1-1-kubeconfig -lbip 100.115.253.112   
 -platformcfg myplatform.cfg.txt  -loop 100
 
 ### 5. Create a new admin/user cluster and continue all tests.

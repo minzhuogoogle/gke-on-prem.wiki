@@ -145,14 +145,12 @@ Sample cmdline to run script:
 
 ### 10. Run test with user defined traffic pattern: total 1000 request using 10 concurrent sessions, expect all requests to be done within 60 seconds.
 ./gke_onprem_test  -cfgpath /home/ubuntu/anthos_ready/kubecfg -admin kubeconfig.cpe.1
--user cpe-user-1,cpe-user-2 -lbip 100.115.253.112   --gcs gs://anthos_ready_test_log
--serviceacct /home/ubuntu/vsphere/release-reader-key.json
+-user cpe-user-1,cpe-user-2 -lbip 100.115.253.112   
 -platformcfg myplatform.cfg.txt -request 1000 -concurrent 10 -maxtime 60
 
 ### 11. Run test with -light flag to skip test of changing size of cluster.
 ./gke_onprem_test  -cfgpath /home/ubuntu/anthos_ready/kubecfg -admin kubeconfig.cpe.1
--user cpe-user-1,cpe-user-2 -lbip 100.115.253.112   --gcs gs://anthos_ready_test_log
--serviceacct /home/ubuntu/vsphere/release-reader-key.json
+-user cpe-user-1,cpe-user-2 -lbip 100.115.253.112   
 -platformcfg myplatform.cfg.txt -light
 
 ### 12. Delete user cluster

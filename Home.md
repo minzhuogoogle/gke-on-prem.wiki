@@ -37,13 +37,17 @@ Script can upload test log file to user defined GCS bucket using user defined se
 * script supports feature to clean up newly created user cluster by default. This can be skipped if "-savecluster" is set.  
 * script supports feature to run or skip "gkectl prepare" when creating a new admin/user cluster.
              
-## V1.0.3 August 2019
+## V1.0.3 08-08-2019
 * Script can support to apply service using image in private registry
 * Script can set number of machines to be added or deleted.
 * Script can set number of replicas for service to be amplified or devided.
 * Script allows to set retry times and retry interval when performing polling on cluster
 * Script cleanups previously deployed service in the testing namespace if it exists before starting test.
 * Script adds user friendly check for command line.
+
+## V1.0.4 08-19-2019
+* Script can verify gke-connect if it is set. By default this test is skipped.
+* Script can verify user cluster is registered with GCP if it is set. By default this test is skipped.
 
 # Prerequisite
 Before running script a working environment should be setup for a new GKE On-Prem cluster creation or for additional user cluster creation. Please refer to https://cloud.google.com/anthos/docs/concepts/overview for technical detail regarding computing and network environment. And https://cloud.google.com/gke-on-prem/docs/how-to/installation/requirements for system requirement.
@@ -162,6 +166,8 @@ Sample cmdline to run script:
 ### 14. Run test using service yaml file in private registry and with customized http response
 ./gke_onprem_test -cfgpath /home/ubuntu/anthos_ready/kubecfg  -cfgpath /home/ubuntu/anthos_ready/kubecfg -lbip 100.115.253.154 -abort -partner google   -admin  admin-cpe-user-3-new-kubeconfig -user cpe-user-3-1-kubeconfig -light -pollinterval 6 -polltimes 3 -machinesize 2 -replicasize 3 -httpserviceimage "10.1.1.1/nginx" -httpresponse "This is my customized http response I want to check"
 
+### 15. Run test on 2 user clusters and verify both are registered with GCP project. if "-serviceacct" is provided script will run "gcloud auth activate-service-account --key-file=[service_acct_json_file]". The service account json file release-reader-key.json should be saved under /home/ubuntu/anthos_ready/kubecfg specified by "-cfgpath".
+./gke_onprem_test -cfgpath /home/ubuntu/anthos_ready/kubecfg -admin admin-cpe-user-3-kubeconfig -user cpe-user-3-2-kubeconfig,cpe-user-3-1-kubeconfig  -lbip=100.115.253.151  -checkgcpconnect -gcpclustername cluster-1,cluster-2 -gcpproject=csp-gke-231805  -serviceacct release-reader-key.json
 
 # FAQ
 

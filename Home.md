@@ -20,22 +20,22 @@ Script can upload test log file to user defined GCS bucket using user defined se
 
 # Version History
 ## V1.0.1  June 2019
-* script can run gkectl diag check.
-* script can resize user cluster
-* script can apply workload and run sanity check for workload.
-* script can modify replica for workload.
-* script can run sanity traffic test for workload.
-* script can cleanup workload.
-* script can run all tests N times in the loop per user's request.
-* script can continue or abort test upon test failure per user's request.
+* Script can run gkectl diag check.
+* Script can resize user cluster
+* Script can apply workload and run sanity check for workload.
+* Script can modify replica for workload.
+* Script can run sanity traffic test for workload.
+* Script can cleanup workload.
+* Script can run all tests N times in the loop per user's request.
+* Script can continue or abort test upon test failure per user's request.
 
 ## V1.0.2  July 2019
-* script can create a new GKE OnPrem Admin/User Cluster if yaml creation file is provided.
-* script can create addition GKE OnPrem User Cluster based on the original admin/user cluster creation yaml file.
-* script supports static ip in addition to DHCP which is by default in V1.0.1. If static ip is used, for initial admin/user cluster and each additional user cluster a yaml file which contains ip block should be supplied. 
-* script supports feature to delete any user cluster.
-* script supports feature to clean up newly created user cluster by default. This can be skipped if "-savecluster" is set.  
-* script supports feature to run or skip "gkectl prepare" when creating a new admin/user cluster.
+* Script can create a new GKE OnPrem Admin/User Cluster if yaml creation file is provided.
+* Script can create addition GKE OnPrem User Cluster based on the original admin/user cluster creation yaml file.
+* Script supports static ip in addition to DHCP which is by default in V1.0.1. If static ip is used, for initial admin/user cluster and each additional user cluster a yaml file which contains ip block should be supplied. 
+* Script supports feature to delete any user cluster.
+* Script supports feature to clean up newly created user cluster by default. This can be skipped if "-savecluster" is set.  
+* Script supports feature to run or skip "gkectl prepare" when creating a new admin/user cluster.
              
 ## V1.0.3 08-08-2019
 * Script can support to apply service using image in private registry
@@ -48,6 +48,7 @@ Script can upload test log file to user defined GCS bucket using user defined se
 ## V1.0.4 08-19-2019
 * Script can verify gke-connect if it is set. By default this test is skipped.
 * Script can verify user cluster is registered with GCP if it is set. By default this test is skipped.
+* Minor change in test report summary.
 
 # Prerequisite
 Before running script a working environment should be setup for a new GKE On-Prem cluster creation or for additional user cluster creation. Please refer to https://cloud.google.com/anthos/docs/concepts/overview for technical detail regarding computing and network environment. And https://cloud.google.com/gke-on-prem/docs/how-to/installation/requirements for system requirement.

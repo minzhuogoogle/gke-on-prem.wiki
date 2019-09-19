@@ -54,6 +54,9 @@ Script can upload test log file to user defined GCS bucket using user defined se
 * Support new "gkectl diagnose cluster" syntax which is introduced in Anthos 1.1.
 * Support new "kubectl" output which is introduced in Anthos 1.1.
 
+## Note
+For Anthos 1.1 release use V1.0.5. 
+
 
 # Prerequisite
 Before running script a working environment should be setup for a new GKE On-Prem cluster creation or for additional user cluster creation. Please refer to https://cloud.google.com/anthos/docs/concepts/overview for technical detail regarding computing and network environment. And https://cloud.google.com/gke-on-prem/docs/how-to/installation/requirements for system requirement.

@@ -50,6 +50,11 @@ Script can upload test log file to user defined GCS bucket using user defined se
 * Script can verify user cluster is registered with GCP if it is set. By default this test is skipped.
 * Minor change in test report summary.
 
+## V1.0.5 09-19-2019
+* Support new "gkectl diagnose cluster" syntax which is introduced in Anthos 1.1.
+* Support new "kubectl" output which is introduced in Anthos 1.1.
+
+
 # Prerequisite
 Before running script a working environment should be setup for a new GKE On-Prem cluster creation or for additional user cluster creation. Please refer to https://cloud.google.com/anthos/docs/concepts/overview for technical detail regarding computing and network environment. And https://cloud.google.com/gke-on-prem/docs/how-to/installation/requirements for system requirement.
 The script needs to access control-plan VIP and ingress VIP for both admin and user cluster, also VIP for deployed service. It is recommended to run the script on admin workstation. To install an admin workstation please refer to https://cloud.google.com/gke-on-prem/docs/how-to/installation/admin-workstation.
